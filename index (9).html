@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecosistema de Aprendizaje · Química Orgánica y Biomoléculas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #0D2352;
+    --azul-medio: #1a3a7a;
+    --dorado: #F5A800;
+    --dorado-claro: #FFD166;
+    --blanco: #FAFAF8;
+    --gris: #f0eff0;
+    --texto: #1a1a2e;
+    --sombra: 0 8px 40px rgba(13,35,82,0.13);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,35,82,0.97);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    text-decoration: none;
+  }
+  .nav-logo-badge {
+    width: 36px; height: 36px;
+    background: var(--dorado);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; color: var(--azul); font-size: 1rem;
+  }
+  .nav-logo-text {
+    font-size: 0.8rem; font-weight: 600; color: white;
+    line-height: 1.2; letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .nav-logo-text span { color: var(--dorado); }
+  .nav-links {
+    display: flex; gap: 0.25rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.82rem; font-weight: 500;
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--dorado); background: rgba(245,168,0,0.1); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--azul);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding-top: 64px;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(245,168,0,0.08) 0%, transparent 60%),
+      radial-gradient(circle at 80% 20%, rgba(26,58,122,0.6) 0%, transparent 50%),
+      radial-gradient(circle at 60% 80%, rgba(245,168,0,0.05) 0%, transparent 40%);
+  }
+  .hero-lines {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border: 1px solid rgba(245,168,0,0.1);
+    border-radius: 50%;
+    animation: rotateRing 30s linear infinite;
+  }
+  .hero-lines::after {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border: 1px solid rgba(245,168,0,0.07);
+    border-radius: 50%;
+    animation: rotateRing 20s linear infinite reverse;
+  }
+  @keyframes rotateRing {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    padding: 4rem 2.5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(245,168,0,0.15);
+    border: 1px solid rgba(245,168,0,0.3);
+    color: var(--dorado-claro);
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--dorado); border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 900; color: white;
+    line-height: 1.1; margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title .gold { color: var(--dorado); }
+  .hero-subtitle {
+    font-size: 1.05rem; color: rgba(255,255,255,0.65);
+    line-height: 1.7; margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--dorado); color: var(--azul);
+    font-weight: 700; font-size: 0.9rem;
+    padding: 0.85rem 2rem; border-radius: 10px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.25s; display: inline-flex; align-items: center; gap: 0.5rem;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { background: var(--dorado-claro); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,168,0,0.35); }
+  .btn-outline {
+    background: transparent; color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-weight: 500; font-size: 0.9rem;
+    padding: 0.85rem 2rem; border-radius: 10px;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.25s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: var(--dorado); color: var(--dorado); background: rgba(245,168,0,0.07); }
+
+  .hero-right {
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 1.5rem;
+    transition: all 0.25s;
+  }
+  .stat-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+  .stat-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900; color: var(--dorado);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 0.3rem; font-weight: 400; }
+
+  .hero-unemi {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-unemi-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--dorado); flex-shrink: 0;
+    animation: pulse 2s ease infinite;
+  }
+  .hero-unemi-text { font-size: 0.8rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+  .hero-unemi-text strong { color: white; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RUTA PEDAGÓGICA ── */
+  .ruta {
+    background: var(--gris);
+    padding: 5rem 2.5rem;
+  }
+  .section-header {
+    text-align: center; max-width: 640px; margin: 0 auto 3.5rem;
+  }
+  .section-tag {
+    display: inline-block;
+    background: rgba(13,35,82,0.08);
+    color: var(--azul); font-size: 0.72rem; font-weight: 700;
+    padding: 0.3rem 0.9rem; border-radius: 100px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 900; color: var(--azul); line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1rem; color: #555; line-height: 1.7; font-weight: 300;
+  }
+
+  .ruta-steps {
+    max-width: 900px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 0;
+    position: relative;
+  }
+  .ruta-steps::before {
+    content: '';
+    position: absolute; left: 28px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--dorado), var(--azul-medio));
+  }
+  .ruta-step {
+    display: flex; gap: 2rem; align-items: flex-start;
+    padding: 1.5rem 0;
+    opacity: 0; transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+  .ruta-step.visible { opacity: 1; transform: translateX(0); }
+  .step-circle {
+    width: 58px; height: 58px; flex-shrink: 0;
+    background: var(--azul); border: 3px solid var(--dorado);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 900; color: var(--dorado);
+    position: relative; z-index: 2;
+  }
+  .step-body {
+    background: white; border-radius: 16px;
+    padding: 1.5rem 1.75rem; flex: 1;
+    box-shadow: var(--sombra);
+    border-left: 4px solid var(--dorado);
+  }
+  .step-fase {
+    font-size: 0.7rem; font-weight: 700; color: var(--dorado);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+  .step-nombre {
+    font-size: 1.05rem; font-weight: 700; color: var(--azul);
+    margin-bottom: 0.5rem;
+  }
+  .step-desc { font-size: 0.88rem; color: #666; line-height: 1.6; }
+  .step-tag {
+    display: inline-block; margin-top: 0.75rem;
+    background: rgba(13,35,82,0.07); color: var(--azul);
+    font-size: 0.72rem; font-weight: 600;
+    padding: 0.25rem 0.7rem; border-radius: 6px;
+  }
+
+  /* ── MÓDULOS / RECURSOS ── */
+  .modulos {
+    padding: 5rem 2.5rem;
+    background: white;
+  }
+  .modulos-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .modulo-card {
+    border-radius: 20px; overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: all 0.3s;
+    opacity: 0; transform: translateY(20px);
+  }
+  .modulo-card.visible { opacity: 1; transform: translateY(0); }
+  .modulo-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(13,35,82,0.18); }
+  .modulo-header {
+    padding: 1.75rem;
+    position: relative; overflow: hidden;
+  }
+  .modulo-header::after {
+    content: attr(data-emoji);
+    position: absolute; right: 1.5rem; top: 50%;
+    transform: translateY(-50%);
+    font-size: 3.5rem; opacity: 0.18;
+  }
+  .modulo-num {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.5rem; opacity: 0.7;
+  }
+  .modulo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    line-height: 1.3;
+  }
+  .modulo-body { padding: 1.5rem; background: white; }
+  .modulo-desc {
+    font-size: 0.87rem; color: #555; line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  .modulo-recursos { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .recurso-item {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.82rem; color: #444;
+  }
+  .recurso-item::before { content: '→'; color: var(--dorado); font-weight: 700; }
+  .modulo-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.65rem 1.4rem; border-radius: 10px;
+    font-size: 0.83rem; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+    border: 2px solid var(--azul); color: var(--azul);
+  }
+  .modulo-btn:hover { background: var(--azul); color: white; }
+  .modulo-btn.dorado { background: var(--dorado); color: var(--azul); border-color: var(--dorado); }
+  .modulo-btn.dorado:hover { background: var(--azul); color: white; border-color: var(--azul); }
+
+  /* Colores módulos */
+  .mod-1 .modulo-header { background: linear-gradient(135deg, var(--azul) 0%, #1e4a9e 100%); color: white; }
+  .mod-2 .modulo-header { background: linear-gradient(135deg, #1a5276 0%, #1a6a5a 100%); color: white; }
+  .mod-3 .modulo-header { background: linear-gradient(135deg, #6c2f8a 0%, #9b2d9b 100%); color: white; }
+  .mod-4 .modulo-header { background: linear-gradient(135deg, #7d3c0a 0%, #b7561a 100%); color: white; }
+  .mod-5 .modulo-header { background: linear-gradient(135deg, #145a32 0%, #1e8449 100%); color: white; }
+
+  /* ── TUTOR ── */
+  .tutor-section {
+    background: var(--azul);
+    padding: 5rem 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .tutor-section::before {
+    content: '';
+    position: absolute;
+    top: -150px; right: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,168,0,0.08) 0%, transparent 70%);
+  }
+  .tutor-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; position: relative; z-index: 2;
+  }
+  .tutor-info .section-tag { background: rgba(245,168,0,0.15); color: var(--dorado-claro); }
+  .tutor-info .section-title { color: white; text-align: left; margin: 0 0 1rem; }
+  .tutor-info .section-desc { color: rgba(255,255,255,0.6); text-align: left; margin-bottom: 2rem; }
+  .tutor-features { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2rem; }
+  .tutor-feature {
+    display: flex; align-items: flex-start; gap: 0.85rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 1rem 1.25rem;
+  }
+  .tutor-feature-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .tutor-feature-text { font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .tutor-feature-text strong { color: white; display: block; margin-bottom: 0.2rem; }
+
+  /* ── CARD DEMO TUTOR ── */
+  .tutor-demo-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; overflow: hidden;
+  }
+  .tutor-demo-card-header {
+    background: rgba(255,255,255,0.08);
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .tutor-demo-card-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--dorado);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .tutor-demo-card-name { font-size: 0.85rem; font-weight: 600; color: white; }
+  .tutor-demo-card-status { font-size: 0.72rem; color: #4ade80; }
+  .tutor-demo-card-body {
+    padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;
+  }
+  .chat-bubble {
+    max-width: 85%; padding: 0.85rem 1.1rem;
+    border-radius: 14px; font-size: 0.83rem; line-height: 1.55;
+  }
+  .chat-bubble.bot {
+    background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85);
+    border-bottom-left-radius: 4px; align-self: flex-start;
+  }
+  .chat-bubble.user {
+    background: var(--dorado); color: var(--azul); font-weight: 500;
+    border-bottom-right-radius: 4px; align-self: flex-end;
+  }
+  .tutor-demo-card-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.82rem; color: rgba(255,255,255,0.55);
+  }
+
+  /* ── WIDGET FLOTANTE ── */
+  #tutorFloat {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 9999;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  }
+  /* El wrapper del convai se oculta visualmente; el widget maneja su propia UI */
+  #convaiWrapper {
+    position: absolute;
+    width: 0; height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+  }
+  #convaiWrapper.active {
+    position: static;
+    width: auto; height: auto;
+    overflow: visible;
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  /* Saludo burbuja */
+  #greetBubble {
+    background: white;
+    border-radius: 16px 16px 4px 16px;
+    padding: 0.85rem 1.1rem;
+    font-size: 0.84rem; color: var(--azul);
+    box-shadow: 0 8px 30px rgba(13,35,82,0.18);
+    max-width: 260px; line-height: 1.5;
+    font-weight: 500;
+    animation: popIn 0.4s 1.2s ease both;
+    border: 1px solid rgba(13,35,82,0.08);
+    position: relative;
+    display: none;
+  }
+  #greetBubble.show { display: block; }
+  #greetBubble::after {
+    content: '';
+    position: absolute; bottom: -8px; right: 52px;
+    width: 0; height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid white;
+  }
+  #greetClose {
+    position: absolute; top: 6px; right: 8px;
+    background: none; border: none; cursor: pointer;
+    color: #aaa; font-size: 0.9rem;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.85) translateY(8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Botón FAB */
+  #tutorBtn {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: var(--azul);
+    border: 3px solid var(--dorado);
+    color: white; font-size: 1.5rem;
+    cursor: pointer; box-shadow: 0 8px 28px rgba(13,35,82,0.35);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.25s;
+    position: relative;
+  }
+  #tutorBtn:hover { background: var(--azul-medio); transform: scale(1.08); }
+  #tutorBtn .fab-dot {
+    position: absolute; top: 2px; right: 2px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #4ade80; border: 2px solid white;
+    animation: pulse 2s ease infinite;
+  }
+  /* Widget convai flotante nativo */
+  #convaiWrapper elevenlabs-convai {
+    display: block;
+  }
+
+  /* ── ACTIVIDAD EVALUABLE ── */
+  .evaluacion {
+    padding: 5rem 2.5rem;
+    background: var(--gris);
+  }
+  .quiz-wrapper {
+    max-width: 700px; margin: 0 auto;
+    background: white; border-radius: 24px;
+    box-shadow: var(--sombra); overflow: hidden;
+  }
+  .quiz-header {
+    background: linear-gradient(135deg, var(--azul), #1e4a9e);
+    padding: 2rem 2.5rem; color: white;
+  }
+  .quiz-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 0.5rem;
+  }
+  .quiz-header p { font-size: 0.85rem; opacity: 0.7; }
+  .quiz-progress-bar {
+    height: 4px; background: rgba(255,255,255,0.2);
+    border-radius: 2px; margin-top: 1.25rem;
+  }
+  .quiz-progress-fill {
+    height: 100%; background: var(--dorado);
+    border-radius: 2px; transition: width 0.4s ease;
+    width: 25%;
+  }
+  .quiz-body { padding: 2.5rem; }
+  .quiz-q-num { font-size: 0.72rem; font-weight: 700; color: var(--dorado); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+  .quiz-question { font-size: 1.05rem; font-weight: 600; color: var(--azul); line-height: 1.5; margin-bottom: 1.75rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.75rem; }
+  .quiz-option {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem; border-radius: 12px;
+    border: 2px solid #e8e8e8; cursor: pointer;
+    transition: all 0.2s; font-size: 0.9rem; color: #333;
+    background: white;
+  }
+  .quiz-option:hover { border-color: var(--azul); background: rgba(13,35,82,0.04); }
+  .quiz-option.selected { border-color: var(--azul); background: rgba(13,35,82,0.06); }
+  .quiz-option.correct { border-color: #22c55e; background: rgba(34,197,94,0.08); color: #166534; }
+  .quiz-option.incorrect { border-color: #ef4444; background: rgba(239,68,68,0.08); color: #991b1b; }
+  .quiz-option-letter {
+    width: 30px; height: 30px; flex-shrink: 0;
+    border-radius: 8px; border: 2px solid currentColor;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700;
+  }
+  .quiz-footer {
+    padding: 1.5rem 2.5rem; border-top: 1px solid #f0f0f0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .quiz-feedback { font-size: 0.85rem; color: #666; }
+  .quiz-feedback.correct { color: #166534; font-weight: 600; }
+  .quiz-feedback.incorrect { color: #991b1b; font-weight: 600; }
+  .btn-quiz {
+    background: var(--azul); color: white;
+    border: none; border-radius: 10px;
+    padding: 0.75rem 1.75rem; cursor: pointer;
+    font-size: 0.88rem; font-weight: 600;
+    font-family: inherit; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-quiz:hover { background: var(--azul-medio); }
+  .btn-quiz:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Resultado quiz */
+  .quiz-result {
+    text-align: center; padding: 2rem;
+    display: none;
+  }
+  .quiz-result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900; color: var(--dorado);
+    line-height: 1;
+  }
+  .quiz-result h4 { font-size: 1.3rem; color: var(--azul); margin: 0.75rem 0 0.5rem; }
+  .quiz-result p { font-size: 0.9rem; color: #666; margin-bottom: 1.5rem; }
+
+  /* ── EQUIPO ── */
+  .equipo {
+    padding: 4rem 2.5rem;
+    background: white;
+  }
+  .equipo-grid {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.25rem;
+  }
+  .equipo-card {
+    text-align: center; padding: 1.5rem 1rem;
+    border-radius: 16px; background: var(--gris);
+    transition: all 0.25s;
+    opacity: 0; transform: translateY(16px);
+  }
+  .equipo-card.visible { opacity: 1; transform: translateY(0); }
+  .equipo-card:hover { background: var(--azul); color: white; transform: translateY(-4px); }
+  .equipo-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--azul); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 900;
+    margin: 0 auto 0.85rem;
+    transition: background 0.25s;
+  }
+  .equipo-card:hover .equipo-avatar { background: var(--dorado); color: var(--azul); }
+  .equipo-nombre { font-size: 0.82rem; font-weight: 600; line-height: 1.3; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--azul);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.82rem;
+  }
+  footer strong { color: var(--dorado); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hero-content { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .tutor-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .ruta-steps::before { left: 22px; }
+    .step-circle { width: 46px; height: 46px; font-size: 1.1rem; }
+    .modulo-card { min-width: unset; }
+  }
+
+  /* ── MODAL VISOR ── */
+  #modalOverlay {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(5,15,40,0.92);
+    backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+    padding: 1rem;
+    animation: fadeModal 0.25s ease;
+  }
+  #modalOverlay.open { display: flex; }
+  @keyframes fadeModal {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  #modalBox {
+    background: white; border-radius: 20px;
+    width: 100%; max-width: 1000px;
+    max-height: 90vh;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    animation: zoomModal 0.25s ease;
+  }
+  @keyframes zoomModal {
+    from { transform: scale(0.95); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+  }
+  #modalHeader {
+    background: var(--azul);
+    padding: 0.9rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  #modalTitle {
+    font-size: 0.92rem; font-weight: 700; color: white;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  #modalTitle span { color: var(--dorado); }
+  #modalClose {
+    background: rgba(255,255,255,0.15); border: none;
+    color: white; border-radius: 50%;
+    width: 32px; height: 32px; cursor: pointer;
+    font-size: 1.1rem; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s; flex-shrink: 0;
+  }
+  #modalClose:hover { background: rgba(255,255,255,0.3); }
+  #modalBody {
+    flex: 1; overflow: hidden;
+    position: relative; min-height: 500px;
+  }
+  #modalBody iframe {
+    width: 100%; height: 100%;
+    border: none; display: block;
+    min-height: 520px;
+  }
+  /* Infografía especial — no embebible */
+  .infografia-frame {
+    width: 100%; height: 100%; min-height: 520px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #0D2352 0%, #1a3a7a 100%);
+    padding: 2.5rem; text-align: center; gap: 1.5rem;
+  }
+  .infografia-frame .inf-icon { font-size: 4rem; }
+  .infografia-frame h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: white; font-weight: 900;
+  }
+  .infografia-frame p { font-size: 0.9rem; color: rgba(255,255,255,0.65); max-width: 420px; line-height: 1.6; }
+  .infografia-frame .inf-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--dorado); color: var(--azul);
+    font-weight: 700; font-size: 0.92rem;
+    padding: 0.85rem 2rem; border-radius: 12px;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .infografia-frame .inf-btn:hover { background: var(--dorado-claro); transform: translateY(-2px); }
+  .infografia-frame .inf-preview {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px; padding: 1.25rem 1.75rem;
+    text-align: left; width: 100%; max-width: 500px;
+  }
+  .infografia-frame .inf-preview ul {
+    list-style: none; display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .infografia-frame .inf-preview ul li {
+    font-size: 0.83rem; color: rgba(255,255,255,0.75);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .infografia-frame .inf-preview ul li::before { content: '🔬'; font-size: 0.9rem; }
+  /* Navegación multi-presentación */
+  #modalNav {
+    background: var(--gris);
+    padding: 0.75rem 1.5rem;
+    display: none; gap: 0.5rem; flex-wrap: wrap;
+    border-top: 1px solid #e8e8e8; flex-shrink: 0;
+  }
+  #modalNav.show { display: flex; }
+  .modal-nav-btn {
+    background: white; border: 2px solid #e0e0e0;
+    border-radius: 8px; padding: 0.4rem 0.9rem;
+    font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    color: var(--azul); transition: all 0.2s; font-family: inherit;
+  }
+  .modal-nav-btn:hover { border-color: var(--azul); background: var(--azul); color: white; }
+  .modal-nav-btn.active { background: var(--azul); color: white; border-color: var(--azul); }
+  /* Spinner de carga */
+  .modal-loader {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: white; z-index: 2;
+    flex-direction: column; gap: 1rem;
+    transition: opacity 0.3s;
+  }
+  .modal-loader.hide { opacity: 0; pointer-events: none; }
+  .loader-ring {
+    width: 42px; height: 42px;
+    border: 4px solid #e8e8e8;
+    border-top-color: var(--azul);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loader-text { font-size: 0.82rem; color: #888; }
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <div class="nav-logo-badge">Q</div>
+    <div class="nav-logo-text">UNEMI · <span>Grupo #10</span><br>Ciencias Naturales</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#ruta">Ruta de Aprendizaje</a></li>
+    <li><a href="#modulos">Módulos</a></li>
+    <li><a href="#tutor">Tutor IA</a></li>
+    <li><a href="#evaluacion">Evaluación</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag">Ecosistema de Aprendizaje · 2026</div>
+      <h1 class="hero-title">
+        Química Orgánica<br>
+        como base de las<br>
+        <span class="gold">Biomoléculas</span><br>
+        y la Vida
+      </h1>
+      <p class="hero-subtitle">
+        Un ecosistema digital integrado para estudiantes de bachillerato — infografías, compendio, presentaciones interactivas, tutor conversacional con IA y microclases con avatar.
+      </p>
+      <div class="hero-ctas">
+        <a href="#modulos" class="btn-primary">▶ Iniciar aprendizaje</a>
+        <a href="#tutor" class="btn-outline">🤖 Hablar con el Tutor</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-number">5</div>
+          <div class="stat-label">Módulos de contenido</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🤖</div>
+          <div class="stat-number">1</div>
+          <div class="stat-label">Tutor conversacional IA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎬</div>
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Microclases con avatar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎓</div>
+          <div class="stat-number">6</div>
+          <div class="stat-label">Maestrantes del equipo</div>
+        </div>
+      </div>
+      <div class="hero-unemi">
+        <div class="hero-unemi-dot"></div>
+        <div class="hero-unemi-text">
+          <strong>Maestría en Educación de Bachillerato</strong>
+          Mención en Ciencias Naturales · Cohorte I 2026 · UNEMI Posgrados
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RUTA PEDAGÓGICA -->
+<section class="ruta" id="ruta">
+  <div class="section-header">
+    <div class="section-tag">Secuencia didáctica</div>
+    <h2 class="section-title">Ruta de Aprendizaje</h2>
+    <p class="section-desc">Sigue esta secuencia para construir tu conocimiento de forma progresiva, desde los fundamentos hasta la evaluación.</p>
+  </div>
+  <div class="ruta-steps">
+    <div class="ruta-step">
+      <div class="step-circle">1</div>
+      <div class="step-body">
+        <div class="step-fase">Activación</div>
+        <div class="step-nombre">Explorar las Infografías</div>
+        <div class="step-desc">Activa tus conocimientos previos con infografías visuales sobre Química Orgánica y Biomoléculas generadas con IA.</div>
+        <span class="step-tag">Módulo 1 · T1</span>
+      </div>
+    </div>
+    <div class="ruta-step">
+      <div class="step-circle">2</div>
+      <div class="step-body">
+        <div class="step-fase">Construcción</div>
+        <div class="step-nombre">Leer el Compendio + Ver Presentaciones</div>
+        <div class="step-desc">Profundiza en los contenidos con la guía práctica completa y las presentaciones interactivas elaboradas en Canva.</div>
+        <span class="step-tag">Módulo 2 · T2</span>
+      </div>
+    </div>
+    <div class="ruta-step">
+      <div class="step-circle">3</div>
+      <div class="step-body">
+        <div class="step-fase">Práctica</div>
+        <div class="step-nombre">Ver Microclases con Avatar</div>
+        <div class="step-desc">Refuerza cada subtema con microclases dinámicas protagonizadas por avatares creados con HeyGen.</div>
+        <span class="step-tag">Módulo 3 · T3</span>
+      </div>
+    </div>
+    <div class="ruta-step">
+      <div class="step-circle">4</div>
+      <div class="step-body">
+        <div class="step-fase">Interacción</div>
+        <div class="step-nombre">Conversar con el Tutor IA</div>
+        <div class="step-desc">Resuelve dudas y profundiza con el agente conversacional especializado en Química Orgánica, creado con ElevenLabs.</div>
+        <span class="step-tag">Módulo 4 · T3</span>
+      </div>
+    </div>
+    <div class="ruta-step">
+      <div class="step-circle">5</div>
+      <div class="step-body">
+        <div class="step-fase">Evaluación</div>
+        <div class="step-nombre">Completar el Quiz de Autoevaluación</div>
+        <div class="step-desc">Demuestra lo aprendido respondiendo el cuestionario interactivo con retroalimentación inmediata.</div>
+        <span class="step-tag">Módulo 5 · Actividad evaluable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULOS -->
+<section class="modulos" id="modulos">
+  <div class="section-header">
+    <div class="section-tag">Recursos integrados</div>
+    <h2 class="section-title">Módulos del Ecosistema</h2>
+    <p class="section-desc">Todos los recursos de las tareas anteriores integrados en una experiencia de aprendizaje coherente.</p>
+  </div>
+  <div class="modulos-grid">
+
+    <!-- Módulo 1: Infografías -->
+    <div class="modulo-card mod-1">
+      <div class="modulo-header" data-emoji="🗺️">
+        <div class="modulo-num">Módulo 1 · T1 · Activación</div>
+        <div class="modulo-title">Infografías Visuales</div>
+      </div>
+      <div class="modulo-body">
+        <p class="modulo-desc">Explora las infografías generadas con IA que sintetizan los conceptos clave de Química Orgánica y Biomoléculas.</p>
+        <div class="modulo-recursos">
+          <div class="recurso-item">Química Orgánica: El Carbono y sus enlaces</div>
+          <div class="recurso-item">Biomoléculas: Carbohidratos, Lípidos, Proteínas y ADN</div>
+        </div>
+        <button class="modulo-btn" onclick="openInfografia(1)">🗺️ Ver Infografía 1</button>
+        &nbsp;
+        <button class="modulo-btn" onclick="openInfografia(2)">🗺️ Ver Infografía 2</button>
+      </div>
+    </div>
+
+    <!-- Módulo 2: Compendio + Presentaciones -->
+    <div class="modulo-card mod-2">
+      <div class="modulo-header" data-emoji="📖">
+        <div class="modulo-num">Módulo 2 · T2 · Construcción</div>
+        <div class="modulo-title">Compendio y Presentaciones Interactivas</div>
+      </div>
+      <div class="modulo-body">
+        <p class="modulo-desc">Guía práctica completa sobre Química Orgánica y Biomoléculas, más cuatro presentaciones interactivas en Canva.</p>
+        <div class="modulo-recursos">
+          <div class="recurso-item">Química Orgánica: Estructura y Grupos Funcionales</div>
+          <div class="recurso-item">Biomoléculas: Carbohidratos, Lípidos, Proteínas y ADN</div>
+          <div class="recurso-item">4 presentaciones interactivas Canva</div>
+        </div>
+        <button class="modulo-btn dorado" onclick="openPresentaciones()">📊 Ver Presentaciones</button>
+      </div>
+    </div>
+
+    <!-- Módulo 3: Microclases -->
+    <div class="modulo-card mod-3">
+      <div class="modulo-header" data-emoji="🎬">
+        <div class="modulo-num">Módulo 3 · T3 · Práctica</div>
+        <div class="modulo-title">Microclases con Avatar IA</div>
+      </div>
+      <div class="modulo-body">
+        <p class="modulo-desc">Videos educativos protagonizados por avatares digitales creados con HeyGen, que presentan cada subtema de la unidad.</p>
+        <div class="modulo-recursos">
+          <div class="recurso-item">1.1 Estructura y Enlace en Compuestos Orgánicos</div>
+          <div class="recurso-item">2.1 Carbohidratos y Lípidos — Energía de la Vida</div>
+          <div class="recurso-item">2.2 Proteínas y Ácidos Nucleicos — El Código de la Vida</div>
+        </div>
+        <button class="modulo-btn dorado" onclick="openVideo()">▶ Ver Microclases</button>
+      </div>
+    </div>
+
+    <!-- Módulo 4: Tutor IA -->
+    <div class="modulo-card mod-4">
+      <div class="modulo-header" data-emoji="🤖">
+        <div class="modulo-num">Módulo 4 · T3 · Interacción</div>
+        <div class="modulo-title">Tutor Conversacional IA</div>
+      </div>
+      <div class="modulo-body">
+        <p class="modulo-desc">Agente conversacional con voz creado en ElevenLabs, especializado en el compendio de Química Orgánica y Biomoléculas.</p>
+        <div class="modulo-recursos">
+          <div class="recurso-item">Responde preguntas sobre química orgánica</div>
+          <div class="recurso-item">Explicaciones progresivas y ejemplos cotidianos</div>
+          <div class="recurso-item">Interacción por texto y voz en tiempo real</div>
+        </div>
+        <a href="https://elevenlabs.io/app/talk-to?agent_id=agent_9401kk0d4bcsf8r9e7h2hhf7cp50&branch_id=agtbrch_5701kk0d4d4hfqmagxnjxyta11vk" target="_blank" class="modulo-btn dorado">🎙️ Hablar con el Tutor</a>
+      </div>
+    </div>
+
+    <!-- Módulo 5: Evaluación -->
+    <div class="modulo-card mod-5">
+      <div class="modulo-header" data-emoji="✅">
+        <div class="modulo-num">Módulo 5 · Actividad Evaluable</div>
+        <div class="modulo-title">Quiz de Autoevaluación</div>
+      </div>
+      <div class="modulo-body">
+        <p class="modulo-desc">Pon a prueba tu comprensión con un cuestionario interactivo de 4 preguntas sobre los contenidos del ecosistema.</p>
+        <div class="modulo-recursos">
+          <div class="recurso-item">4 preguntas de selección múltiple</div>
+          <div class="recurso-item">Retroalimentación inmediata por pregunta</div>
+          <div class="recurso-item">Resultado final con puntaje</div>
+        </div>
+        <a href="#evaluacion" class="modulo-btn dorado">📝 Ir al Quiz</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TUTOR IA -->
+<section class="tutor-section" id="tutor">
+  <div class="tutor-inner">
+    <div class="tutor-info">
+      <div class="section-tag">Tutor Conversacional · ElevenLabs</div>
+      <h2 class="section-title">Tu Asistente de Química</h2>
+      <p class="section-desc">Un agente conversacional con voz real, entrenado con el compendio académico del Grupo #10. Responde preguntas, explica conceptos y te guía en tu estudio.</p>
+      <div class="tutor-features">
+        <div class="tutor-feature">
+          <div class="tutor-feature-icon">🧠</div>
+          <div class="tutor-feature-text">
+            <strong>Aprendizaje progresivo</strong>
+            Explica desde conceptos simples hasta biomoléculas complejas, adaptado a nivel bachillerato.
+          </div>
+        </div>
+        <div class="tutor-feature">
+          <div class="tutor-feature-icon">🔬</div>
+          <div class="tutor-feature-text">
+            <strong>Basado en el compendio</strong>
+            Coherente con el material académico de Química Orgánica y Biomoléculas del Grupo #10.
+          </div>
+        </div>
+        <div class="tutor-feature">
+          <div class="tutor-feature-icon">🎙️</div>
+          <div class="tutor-feature-text">
+            <strong>Interacción por voz y texto</strong>
+            Habla directamente con el tutor o escríbele tus preguntas en tiempo real.
+          </div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openTutor()" style="margin-top:0.5rem;">🎙️ Abrir Tutor IA</button>
+    </div>
+    <div class="tutor-demo-card">
+      <div class="tutor-demo-card-header">
+        <div class="tutor-demo-card-avatar">🧬</div>
+        <div>
+          <div class="tutor-demo-card-name">Tutor Química Orgánica</div>
+          <div class="tutor-demo-card-status">● En línea — widget activo abajo a la derecha</div>
+        </div>
+      </div>
+      <div class="tutor-demo-card-body">
+        <div class="chat-bubble bot">¡Hola! Soy tu tutor de Química Orgánica y Biomoléculas. ¿Sobre qué tema te gustaría aprender hoy?</div>
+        <div class="chat-bubble user">¿Qué son los carbohidratos?</div>
+        <div class="chat-bubble bot">Los carbohidratos son la principal fuente de energía de los seres vivos 🌱 Se dividen en simples (glucosa, fructosa) y complejos (almidón, celulosa). ¿Quieres profundizar?</div>
+      </div>
+      <div class="tutor-demo-card-footer">
+        <span>💬 Haz clic en el botón <strong style="color:var(--dorado)">azul</strong> abajo a la derecha para activar el tutor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVALUACIÓN -->
+<section class="evaluacion" id="evaluacion">
+  <div class="section-header">
+    <div class="section-tag">Actividad evaluable</div>
+    <h2 class="section-title">Quiz de Autoevaluación</h2>
+    <p class="section-desc">Responde las siguientes preguntas para verificar tu comprensión de los contenidos.</p>
+  </div>
+  <div class="quiz-wrapper">
+    <div class="quiz-header">
+      <h3>Química Orgánica y Biomoléculas</h3>
+      <p>4 preguntas · Selección múltiple · Retroalimentación inmediata</p>
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Preguntas -->
+    <div id="quizQuestions">
+      <div class="quiz-body" id="questionContainer">
+        <div class="quiz-q-num" id="qNum">Pregunta 1 de 4</div>
+        <div class="quiz-question" id="qText"></div>
+        <div class="quiz-options" id="qOptions"></div>
+      </div>
+      <div class="quiz-footer">
+        <div class="quiz-feedback" id="qFeedback"></div>
+        <button class="btn-quiz" id="btnNext" disabled onclick="nextQuestion()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- Resultado -->
+    <div class="quiz-result" id="quizResult">
+      <div class="quiz-result-score" id="resultScore"></div>
+      <h4 id="resultTitle"></h4>
+      <p id="resultMsg"></p>
+      <button class="btn-quiz" onclick="restartQuiz()">↺ Reintentar</button>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="equipo" id="equipo">
+  <div class="section-header">
+    <div class="section-tag">Maestrantes</div>
+    <h2 class="section-title">Equipo Grupo #10</h2>
+    <p class="section-desc">Maestría en Educación de Bachillerato con Mención en Ciencias Naturales · Cohorte I 2026</p>
+  </div>
+  <div class="equipo-grid">
+    <div class="equipo-card">
+      <div class="equipo-avatar">SP</div>
+      <div class="equipo-nombre">Sulay Palacios Loor</div>
+    </div>
+    <div class="equipo-card">
+      <div class="equipo-avatar">MP</div>
+      <div class="equipo-nombre">Madeleine Pulgarín</div>
+    </div>
+    <div class="equipo-card">
+      <div class="equipo-avatar">DF</div>
+      <div class="equipo-nombre">Damaris Figueroa</div>
+    </div>
+    <div class="equipo-card">
+      <div class="equipo-avatar">SR</div>
+      <div class="equipo-nombre">Samuel Ramírez</div>
+    </div>
+    <div class="equipo-card">
+      <div class="equipo-avatar">SH</div>
+      <div class="equipo-nombre">Sheylla Robles Vélez</div>
+    </div>
+    <div class="equipo-card">
+      <div class="equipo-avatar">NA</div>
+      <div class="equipo-nombre">Nel Arévalo</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Ecosistema de Aprendizaje · Química Orgánica y Biomoléculas</strong></p>
+  <p style="margin-top:0.5rem">Grupo #10 · Maestría en Educación de Bachillerato · UNEMI Posgrados · 2026</p>
+  <p style="margin-top:0.5rem">Docentes: MSc. Felipe Arévalo Cordovilla · MSc. Jenniffer López Castillo</p>
+</footer>
+
+<script>
+// ── QUIZ ──
+const questions = [
+  {
+    q: "¿Cuál es la propiedad del carbono que le permite formar cadenas largas y complejas, siendo la base de la química orgánica?",
+    opts: ["Es bivalente y forma 2 enlaces", "Es tetravalente y forma 4 enlaces covalentes", "Es monovalente y forma 1 enlace", "Es octavalente y forma 8 enlaces"],
+    correct: 1,
+    feedback: "✓ Correcto. El carbono es tetravalente, lo que significa que puede formar 4 enlaces covalentes, permitiendo crear cadenas, anillos y estructuras tridimensionales complejas."
+  },
+  {
+    q: "Los lípidos se caracterizan por ser insolubles en agua pero solubles en disolventes orgánicos. ¿Cuál es su función principal en las membranas celulares?",
+    opts: ["Los triglicéridos forman la membrana celular", "Los fosfolípidos forman la bicapa lipídica de las membranas", "Los esteroides forman la membrana celular", "Las ceras forman la membrana celular"],
+    correct: 1,
+    feedback: "✓ Correcto. Los fosfolípidos, con su cabeza hidrofílica y cola hidrofóbica, son los componentes básicos de la bicapa lipídica de las membranas celulares."
+  },
+  {
+    q: "En las proteínas, ¿qué determina su estructura primaria y, en consecuencia, su función biológica?",
+    opts: ["La cantidad de átomos de carbono presentes", "La temperatura del ambiente en que se encuentran", "La secuencia específica de aminoácidos unidos por enlaces peptídicos", "El tipo de disolvente en que están suspendidas"],
+    correct: 2,
+    feedback: "✓ Correcto. La secuencia de aminoácidos determina la estructura primaria, que a su vez define las estructuras secundaria, terciaria y cuaternaria, y en última instancia la función biológica."
+  },
+  {
+    q: "¿Cuál es la diferencia fundamental entre el ADN y el ARN en cuanto a su azúcar y función principal?",
+    opts: ["Ambos tienen ribosa y la misma función de almacenamiento", "El ADN tiene desoxirribosa y almacena información genética; el ARN tiene ribosa y participa en la síntesis de proteínas", "El ADN tiene ribosa y el ARN tiene desoxirribosa; ambos almacenan información genética", "No existe diferencia; son la misma molécula con diferente nombre"],
+    correct: 1,
+    feedback: "✓ Correcto. El ADN tiene desoxirribosa y almacena/transmite la información genética, mientras que el ARN tiene ribosa y participa en la síntesis de proteínas (expresión génica)."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+  const q = questions[current];
+  document.getElementById('qNum').textContent = `Pregunta ${current + 1} de ${questions.length}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qFeedback').textContent = '';
+  document.getElementById('qFeedback').className = 'quiz-feedback';
+  document.getElementById('btnNext').disabled = true;
+  answered = false;
+
+  const progress = ((current) / questions.length) * 100;
+  document.getElementById('progressFill').style.width = progress + '%';
+
+  const optContainer = document.getElementById('qOptions');
+  optContainer.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.innerHTML = `<span class="quiz-option-letter">${letters[i]}</span> ${opt}`;
+    btn.onclick = () => selectOption(i, btn, q);
+    optContainer.appendChild(btn);
+  });
+
+  if (current === questions.length - 1) {
+    document.getElementById('btnNext').textContent = 'Ver resultado ✓';
+  } else {
+    document.getElementById('btnNext').textContent = 'Siguiente →';
+  }
+}
+
+function selectOption(i, btn, q) {
+  if (answered) return;
+  answered = true;
+  const allBtns = document.querySelectorAll('.quiz-option');
+  allBtns.forEach(b => b.style.pointerEvents = 'none');
+
+  const fb = document.getElementById('qFeedback');
+  if (i === q.correct) {
+    btn.classList.add('correct');
+    score++;
+    fb.textContent = q.feedback;
+    fb.className = 'quiz-feedback correct';
+  } else {
+    btn.classList.add('incorrect');
+    allBtns[q.correct].classList.add('correct');
+    fb.textContent = '✗ No es correcto. ' + q.feedback;
+    fb.className = 'quiz-feedback incorrect';
+  }
+  document.getElementById('btnNext').disabled = false;
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) {
+    showResult();
+  } else {
+    loadQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quizQuestions').style.display = 'none';
+  const result = document.getElementById('quizResult');
+  result.style.display = 'block';
+
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('resultScore').textContent = score + '/' + questions.length;
+
+  if (score === 4) {
+    document.getElementById('resultTitle').textContent = '¡Excelente dominio!';
+    document.getElementById('resultMsg').textContent = 'Respondiste todas las preguntas correctamente. Demuestras un sólido entendimiento de la Química Orgánica y las Biomoléculas.';
+  } else if (score >= 3) {
+    document.getElementById('resultTitle').textContent = '¡Muy buen trabajo!';
+    document.getElementById('resultMsg').textContent = 'Tienes un buen dominio del tema. Revisa los conceptos donde tuviste dificultad y vuelve a intentarlo.';
+  } else if (score >= 2) {
+    document.getElementById('resultTitle').textContent = 'Necesitas reforzar';
+    document.getElementById('resultMsg').textContent = 'Te recomendamos revisar el compendio y las microclases antes de volver a intentarlo.';
+  } else {
+    document.getElementById('resultTitle').textContent = 'Sigue estudiando';
+    document.getElementById('resultMsg').textContent = 'Empieza desde el Módulo 1 e interactúa con el tutor IA para reforzar los conceptos fundamentales.';
+  }
+}
+
+function restartQuiz() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('quizQuestions').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  loadQuestion();
+}
+
+// ── INTERSECTION OBSERVER (animaciones al scroll) ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.ruta-step, .modulo-card, .equipo-card').forEach(el => observer.observe(el));
+
+// Delays escalonados
+document.querySelectorAll('.modulo-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.08) + 's';
+});
+document.querySelectorAll('.equipo-card').forEach((card, i) => {
+  card.style.transitionDelay = (i * 0.06) + 's';
+});
+document.querySelectorAll('.ruta-step').forEach((step, i) => {
+  step.style.transitionDelay = (i * 0.1) + 's';
+});
+
+// Init quiz
+loadQuestion();
+</script>
+<!-- MODAL VISOR INTERNO -->
+<div id="modalOverlay" onclick="closeModalOutside(event)">
+  <div id="modalBox">
+    <div id="modalHeader">
+      <div id="modalTitle">📄 <span id="modalTitleText">Recurso</span></div>
+      <button id="modalClose" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalNav"></div>
+    <div id="modalBody">
+      <div class="modal-loader" id="modalLoader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">Cargando recurso...</div>
+      </div>
+      <iframe id="modalIframe" src="" allowfullscreen
+        onload="document.getElementById('modalLoader').classList.add('hide')">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- WIDGET FLOTANTE TUTOR IA -->
+<div id="tutorFloat">
+  <div id="greetBubble">
+    <button id="greetClose" onclick="document.getElementById('greetBubble').style.display='none'">✕</button>
+    ¡Bienvenido/a al ecosistema de aprendizaje! 👋<br>
+    Soy tu <strong>Tutor de Química Orgánica</strong>.<br>
+    ¿Tienes alguna duda? ¡Estoy aquí para ayudarte!
+  </div>
+  <!-- Widget siempre presente pero invisible hasta activarse -->
+  <div id="convaiWrapper">
+    <elevenlabs-convai agent-id="agent_9401kk0d4bcsf8r9e7h2hhf7cp50"></elevenlabs-convai>
+  </div>
+  <button id="tutorBtn" onclick="activateTutor()" title="Hablar con el Tutor IA">
+    <span id="tutorBtnIcon">🎙️</span>
+    <span class="fab-dot"></span>
+  </button>
+</div>
+
+<script src="https://elevenlabs.io/convai-widget/index.js" async type="text/javascript"></script>
+<script>
+  // Saludo automático al cargar
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      const bubble = document.getElementById('greetBubble');
+      bubble.classList.add('show');
+      bubble.style.display = 'block';
+      setTimeout(function() {
+        if (bubble.style.display !== 'none') {
+          bubble.style.opacity = '0';
+          bubble.style.transition = 'opacity 0.5s';
+          setTimeout(() => bubble.style.display = 'none', 500);
+        }
+      }, 8000);
+    }, 1200);
+  });
+
+  // Al hacer clic en el FAB simplemente activa el widget nativo de ElevenLabs
+  function activateTutor() {
+    // Ocultar burbuja de saludo
+    document.getElementById('greetBubble').style.display = 'none';
+    // Activar el wrapper para que el widget sea interactuable
+    document.getElementById('convaiWrapper').classList.add('active');
+    // Buscar el botón interno del widget de ElevenLabs y hacer clic en él
+    setTimeout(function() {
+      const convai = document.querySelector('elevenlabs-convai');
+      if (convai && convai.shadowRoot) {
+        const btn = convai.shadowRoot.querySelector('button');
+        if (btn) btn.click();
+      }
+    }, 300);
+  }
+
+  function openTutor() {
+    activateTutor();
+  }
+</script>
+</body>
+</html>
